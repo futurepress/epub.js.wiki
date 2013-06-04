@@ -1,10 +1,4 @@
-This page contains a list a various plugins we wish to build which will add additional functionality to the core reader. In the future we hope to add links to others who are building plugins for FP.js
-
-##SSML Plugin 
-
-We should look into building SSML support into a plugin. http://www.w3.org/TR/speech-synthesis/
-
-This will be great for accessibility.
+This page contains a list a various plugins we wish to build which will add additional functionality to the core reader. In the future we hope to add links to others who are building plugins for Epub.js
 
 ##DRM Plugin
 
