@@ -1,1 +1,1 @@
-Welcome to the fpjs wiki!
+Welcome to the Epub.js wiki!
