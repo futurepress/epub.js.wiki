@@ -1,4 +1,4 @@
-## The following projects have been extremely helpful to us:
+### The following projects have been extremely helpful to us:
 
 The original [epub.js](http://threepress.org/static/epubjs/) (though we didn't use any code from it, it was nice to know it existed!).
 
