@@ -1,6 +1,6 @@
 ### The following projects have been extremely helpful to us:
 
-The original [epub.js](http://threepress.org/static/epubjs/) (though we didn't use any code from it, it was nice to know it existed!).
+The original [epub.js](http://threepress.org/static/epubjs/) which was a great proof of concept.
 
 [PDF.js](https://github.com/mozilla/pdf.js/) has been extremely helpful in providing inspiration as well as ideas for how to handle certain challenges!
 
