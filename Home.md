@@ -1,6 +1,7 @@
 Welcome to the Epub.js wiki!
 
 + [Getting Started](https://github.com/fchasen/epub.js/wiki/Getting-started)
++ [Tips and Tricks](https://github.com/futurepress/epub.js/wiki/Tips-and-Tricks)
 + [Plugins](https://github.com/fchasen/epub.js/wiki/Plugins)
 + [Contributing](https://github.com/fchasen/epub.js/wiki/Contributing)
 
