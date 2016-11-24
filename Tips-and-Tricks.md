@@ -1,3 +1,5 @@
+## Table of Contents
+
  - [Generating and Getting Page Numbers](#generating-and-getting-page-numbers)
 
 ## Generating and Getting Page Numbers
