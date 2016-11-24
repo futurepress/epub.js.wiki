@@ -3,7 +3,8 @@ This page has some useful snippets of code to use with `epub.js` v0.2. Note that
 ## Table of Contents
 
  - [Generating and getting page pumbers](#generating-and-getting-page-numbers)
- - [Searching the current chapter](https://github.com/futurepress/epub.js/wiki/Tips-and-Tricks/_edit#searching-the-current-chapter)
+ - [Searching the current chapter](#searching-the-current-chapter)
+ - [Loading a book from a file input](#loading-a-book-from-a-file-input)
 
 ## Generating and getting page numbers
 
@@ -62,4 +63,36 @@ book.currentChapter.find("Some Text to look for");
  * Note that this only searches the current chapter.
  * 
  */
+````
+
+## Loading a book from a file input
+
+This only works with browsers [which support ArrayBuffer](http://caniuse.com/#feat=typedarrays).
+
+Add this to your HTML:
+
+````html
+<input type="file" accept="application/epub+zip" id="bookChooser">
+````
+
+And this to your JavaScript:
+
+````javascript
+book = null;
+document.getElementById('bookChooser').addEventListener('change', function(e) {
+    var firstFile = e.target.files[0];
+    if (window.FileReader) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            book = ePub({ bookPath: e.target.result });
+
+            book.renderTo("area"); 
+            /* Replace area with the id for your div to put the book in */
+        }.bind(this);
+
+        reader.readAsArrayBuffer(firstFile);
+    } else {
+        alert("Your browser does not support the required features. Please use a modern browser such as Google Chrome, or Mozilla Firefox");
+    }
+});
 ````
