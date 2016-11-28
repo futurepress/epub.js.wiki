@@ -67,6 +67,8 @@ book.currentChapter.find("Some Text to look for");
 
 ## Loading a book from a file input
 
+[Demo](http://jsfiddle.net/1o8qd7zq/embedded/result,js,html,css,resources/)
+
 This only works with browsers [which support ArrayBuffer](http://caniuse.com/#feat=typedarrays).
 
 Add this to your HTML:
