@@ -5,6 +5,7 @@ This page has some useful snippets of code to use with `epub.js` v0.2. Note that
  - [Generating and getting page pumbers](#generating-and-getting-page-numbers)
  - [Searching the current chapter](#searching-the-current-chapter)
  - [Loading a book from a file input](#loading-a-book-from-a-file-input)
+ - [Adding a page transition animation](#adding-a-page-transition-animation)
 
 ## Generating and getting page numbers
 
@@ -97,4 +98,19 @@ document.getElementById('bookChooser').addEventListener('change', function(e) {
         alert("Your browser does not support the required features. Please use a modern browser such as Google Chrome, or Mozilla Firefox");
     }
 });
+````
+
+## Adding a page transition animation
+The following code will give you an animation between pages.
+
+````javascript
+EPUBJS.Hooks.register('beforeChapterDisplay').pageAnimation = function (callback, renderer) {
+    var style = renderer.doc.createElement("style");
+    style.innerHTML = "*{-webkit-transition: transform {t} ease;-moz-transition: tranform {t} ease;-o-transition: transform {t} ease;-ms-transition: transform {t} ease;transition: transform {t} ease;}";
+    style.innerHTML = style.innerHTML.replace("{t}", "0.5s");
+    renderer.doc.body.appendChild(style);
+    if (callback) {
+        callback();
+    }
+};
 ````
