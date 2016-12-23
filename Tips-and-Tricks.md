@@ -119,6 +119,15 @@ EPUBJS.Hooks.register('beforeChapterDisplay').pageAnimation = function (callback
 };
 ````
 
+Also, at the moment, to support desktop and laptop devices, epub.js needs to be patched by adding the following code somewhere before you start using epub.js, but after you load the library. The only difference this makes is that epub.js will use css transforms on desktop devices as well as mobile devices to move the pages.
+
+````javascript
+
+EPUBJS.Render.Iframe.prototype.setLeft = function(leftPos){
+    this.docEl.style[this.transform] = 'translate('+ (-leftPos) + 'px, 0)';
+}
+````
+
 ## Adding swipe support on touchscreens
 The following code will allow you to swipe the pages on touchscreens.
 
