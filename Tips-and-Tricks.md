@@ -2,7 +2,7 @@ This page has some useful snippets of code to use with `epub.js` v0.2. Note that
 
 ## Table of Contents
 
- - [Generating and getting page pumbers](#generating-and-getting-page-numbers)
+ - [Generating and getting page numbers](#generating-and-getting-page-numbers)
  - [Searching the current chapter](#searching-the-current-chapter)
  - [Loading a book from a file input](#loading-a-book-from-a-file-input)
  - [Adding a page transition animation](#adding-a-page-transition-animation)
