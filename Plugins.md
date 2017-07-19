@@ -2,6 +2,6 @@ This page contains a list a various plugins we wish to build which will add addi
 
 ## DRM Plugin
 
-There should be a plugin for fine grain control over access. For example, limiting page fews (first chapter free, please pay for the rest). Many content creators/publishers have spoken to me about the importance of such control.
+There should be a plugin for fine grain control over access. For example, limiting page views (first chapter free, please pay for the rest). Many content creators/publishers have spoken to me about the importance of such control.
 
 
