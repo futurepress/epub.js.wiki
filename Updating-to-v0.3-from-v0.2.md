@@ -91,7 +91,7 @@ book.ready.then((book) => {
 
 ### Getters -> Loaded Promises
 
-`Book.getToc()` and other getters have been removed, but an equivalent promise is returned from:
+`Book.getToc()` and other getters have been removed, but an equivalent promises are returned from `book.loaded`.
 
 ```js
 book.loaded.manifest.then((manifest) => { console.log(manifest) });
@@ -103,7 +103,7 @@ book.loaded.resources.then((resources) => { console.log(resources) });
 ```
 ### Cover Url
 
-`book.coverUrl()` is more useful then the loaded promise, as it will return an absolute url of the cover, even if the book is archived or a blob.
+`book.coverUrl()` will return an absolute url of the cover, even if the book is archived or a blob.
 
 ## Sections
 
@@ -121,9 +121,9 @@ All events are now defined in `src/utils/constants.js`.
 
 ### Book
 
-`book:ready` -> `book.ready` promise above
+`"book:ready"` -> `book.ready` promise above
 
-`book:linkClicked` -> `linkClicked` (on Rendition)
+`"book:linkClicked"` -> `"linkClicked"` (on Rendition)
 ```js
 rendition.on("linkClicked", function(href) {
 	console.log("Clicked", href)
@@ -132,7 +132,7 @@ rendition.on("linkClicked", function(href) {
 
 ### Rendition
 
-`renderer:chapterDisplayed` -> `rendered` which triggers after a section is rendered.
+`"renderer:chapterDisplayed"` -> `"rendered"` which triggers after a section is rendered.
 
 ```js
 rendition.on("rendered", function(section) {
@@ -140,7 +140,7 @@ rendition.on("rendered", function(section) {
 });
 ```
 
-`renderer:resized` -> `resize`
+`"renderer:resized"` -> `"resize"`
 
 ```js
 rendition.on("resize", function(width, height) {
@@ -148,7 +148,9 @@ rendition.on("resize", function(width, height) {
 });
 ```
 
-`renderer:spreads` -> `layout.spread`
+`"renderer:spreads"` -> `"layout"`
+
+Layout event now provides if the rendering is using spreads or not, as well as other useful layout information.
 
 ```js
 rendition.on("layout", function(layout) {
@@ -157,6 +159,9 @@ rendition.on("layout", function(layout) {
 ```
 
 `renderer:locationChanged` -> `relocated`
+
+Relocated event returns an object with information about the location in the book.
+It contains a `start` and `end` of the current visible area of the book.
 
 ```js
 rendition.on("relocated", function(location) {
@@ -171,6 +176,16 @@ let location = rendition.currentLocation();
 let cfi = rendition.start.cfi;
 ```
 
-## v0.4 Roadmap
+## Removed generatePagination
 
-Coming soon!
+`generatePagination()` was far to resource intensive, as it rendered every page. It has been replaced by `book.locations.generate(600)` which will create a CFI for every X characters in the book.
+
+This still needs to load every section in the book, but is able to process large books quickly.
+
+It generates reference locations that are independent of render size and can provide percentage locations of given CFI's in an epub.
+
+Once the locations have been loaded or generated, the `"relocated"` event will include location information when the visible area changes.
+
+A more fully feature example (with local storage) is at `examples/locations.html`.
+
+## Hooks
