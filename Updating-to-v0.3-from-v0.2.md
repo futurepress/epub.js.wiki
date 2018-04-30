@@ -12,6 +12,31 @@ Any issues related to reader will be moved over to there asap.
 
 ## API Updates
 
+The basic usage hasn't changed much, though you can pass the path to OPF files directly or use a [Webpub Manifest](https://github.com/readium/webpub-manifest)
+
+```js
+var book = ePub("url/to/book/package.opf");
+```
+However you will want to assign the result of `book.renderTo` to a variable as this will be the way of interacting with the rendered book.
+
+```js
+var rendition = book.renderTo("area", {width: 600, height: 400});
+var displayed = rendition.display();
+```
+
+You could also load `npm install -s epubjs` and use it as an es6 module.
+
+```js
+import { Book, Rendition } from "epubjs";
+
+let book = new Book("url/to/book/package.opf");
+let rendition = new Rendition(book, options);
+
+rendition.attachTo(element);
+```
+
+## Views & View Managers
+
 ## Events Changes
 
 ## v0.4 Roadmap
