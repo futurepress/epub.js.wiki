@@ -178,7 +178,7 @@ let cfi = rendition.start.cfi;
 
 ## Removed generatePagination
 
-`generatePagination()` was far to resource intensive, as it rendered every page. It has been replaced by `book.locations.generate(600)` which will create a CFI for every X characters in the book.
+`generatePagination()` was far too resource intensive, as it rendered every page. It has been replaced by `book.locations.generate(600)` which will create a CFI for every X characters in the book.
 
 This still needs to load every section in the book, but is able to process large books quickly.
 
