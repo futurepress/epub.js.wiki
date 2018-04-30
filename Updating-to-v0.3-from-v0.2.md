@@ -1,7 +1,7 @@
 The v0.3 version is a huge clean up of the cruft that has accumulated, brings more options for rendering Epubs, is much better tested and better documented.
 
 Unfortunately there are large breaking changes to the api, but the end result should be much simpler to work with.
-The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `ePub`. 
+The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `ePub`.
 
 Hopefully the notes below will ease the transition, but please file bugs with your upgrade issues (labeled as `v0.3-transition` as they will help add to this document.
 
@@ -12,6 +12,8 @@ Any issues related to reader will be moved over to there asap.
 
 ## API Updates
 
+### Basic Usage
+
 The basic usage hasn't changed much, though you can pass the path to OPF files directly or use a [Webpub Manifest](https://github.com/readium/webpub-manifest)
 
 ```js
@@ -19,10 +21,25 @@ var book = ePub("url/to/book/package.opf");
 ```
 However you will want to assign the result of `book.renderTo` to a variable as this will be the way of interacting with the rendered book.
 
+The options for `ePub` / `new Book` are documented here.
+
 ```js
 var rendition = book.renderTo("area", {width: 600, height: 400});
 var displayed = rendition.display();
 ```
+
+You must provide a width and height, though they can both be set to `100%` to occupy the full size of their container;
+
+```js
+var rendition = book.renderTo("viewer", {
+  width: "100%",
+  height: "100%"
+});
+```
+
+The options for `renderTo` / `new Rendition` are documented here.
+
+### Module
 
 You could also load `npm install -s epubjs` and use it as an es6 module.
 
@@ -35,11 +52,125 @@ let rendition = new Rendition(book, options);
 rendition.attachTo(element);
 ```
 
+### Displaying Content
+
+`Book.displayChapter` and `Book.goto` have been combined into `Rendition.display`.
+
+```js
+var rendition = book.renderTo("area", {width: 600, height: 400});
+rendition.display(); // Start display at the beginning of the book
+rendition.display(3); // Display the 3rd Spine item
+rendition.display("chapt1.html#something"); // Display chapt1.html at position of #something
+rendition.display("epubcfi(/6/30[id-id2640702]!2/4/1:0)"); // Display an EpubCFI
+```
+
+`Book.nextPage` and `Book.prevPage` have moved the the Rendition and renamed to not reference pages.
+
+```js
+rendition.prev();
+rendition.next();
+```
+
+## Lifecycle Promises
+
+### Ready
+
+`book.ready` returns a promise when the epub is fully parsed and ready to interact with.
+
+```js
+book.ready.then((book) => {
+	let meta = book.package.metadata; // Metadata from the package json
+	let toc = book.navigation.toc; // Table of Contents
+	let landmarks = book.navigation.landmarks; // landmarks
+	let spine = book.spine; // landmarks
+	let cover = book.cover; // landmarks
+	let resources = book.resources; // landmarks
+	let pageList = book.pageList; // page list (if present)
+})
+```
+
+### Getters -> Loaded Promises
+
+`Book.getToc()` and other getters have been removed, but an equivalent promise is returned from:
+
+```js
+book.loaded.manifest.then((manifest) => { console.log(manifest) });
+book.loaded.spine.then((spine) => { console.log(spine) });
+book.loaded.metadata.then((metadata) => { console.log(metadata) });
+book.loaded.cover.then((cover) => { console.log(cover) });
+book.loaded.navigation.then((navigation) => { console.log(navigation) });
+book.loaded.resources.then((resources) => { console.log(resources) });
+```
+### Cover Url
+
+`book.coverUrl()` is more useful then the loaded promise, as it will return an absolute url of the cover, even if the book is archived or a blob.
+
+## Sections
+
+Chapters are now called Sections throughout the library, as they don't need to represent a true chapter in the book but just a HTML document in the spine.
+
+These sections can be accessed through `book.section()` by index, html or cfi.
+
+Documentation on the Section's methods is here.
+
 ## Views & View Managers
 
 ## Events Changes
 
+All events are now defined in `src/utils/constants.js`.
+
+### Book
+
+`book:ready` -> `book.ready` promise above
+
+`book:linkClicked` -> `linkClicked` (on Rendition)
+```js
+rendition.on("linkClicked", function(href) {
+	console.log("Clicked", href)
+});
+```
+
+### Rendition
+
+`renderer:chapterDisplayed` -> `rendered` which triggers after a section is rendered.
+
+```js
+rendition.on("rendered", function(section) {
+	console.log(section)
+});
+```
+
+`renderer:resized` -> `resize`
+
+```js
+rendition.on("resize", function(width, height) {
+	console.log("Resized to:", width, height)
+});
+```
+
+`renderer:spreads` -> `layout.spread`
+
+```js
+rendition.on("layout", function(layout) {
+	console.log(layout.spread)
+});
+```
+
+`renderer:locationChanged` -> `relocated`
+
+```js
+rendition.on("relocated", function(location) {
+	console.log(location.start.cfi)
+});
+```
+
+`book.getCurrentLocationCfi()` is now accessible though the `"relocated"` event or by calling `rendition.currentLocation()` and getting the start or end cfi.
+
+```js
+let location = rendition.currentLocation();
+let cfi = rendition.start.cfi;
+```
+
 ## v0.4 Roadmap
 
-
-
+Coming soon!
