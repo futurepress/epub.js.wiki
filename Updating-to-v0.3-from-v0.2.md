@@ -130,6 +130,8 @@ rendition.on("linkClicked", function(href) {
 });
 ```
 
+`"book:pageChanged"` -> `"relocated"` (on Rendition)
+
 ### Rendition
 
 `"renderer:chapterDisplayed"` -> `"rendered"` which triggers after a section is rendered.
@@ -176,6 +178,20 @@ let location = rendition.currentLocation();
 let cfi = rendition.start.cfi;
 ```
 
+`"renderer:keydown"` -> `"keydown"`
+
+All the passed mouse / touch / keyboard are now accessed through the rendition.
+
+```js
+rendition.on("keydown", function(key) {
+	console.log(key)
+});
+```
+
+### Removed Events
+
+* `book:online / book:offline`
+
 ## Removed generatePagination
 
 `generatePagination()` was far too resource intensive, as it rendered every page. It has been replaced by `book.locations.generate(600)` which will create a CFI for every X characters in the book.
@@ -189,3 +205,24 @@ Once the locations have been loaded or generated, the `"relocated"` event will i
 A more fully feature example (with local storage) is at `examples/locations.html`.
 
 ## Hooks
+
+The API for hooks has changed to registering a function on a specific hookable method.
+
+The Readme example hook changed from:
+
+```javascript
+EPUBJS.Hooks.register("beforeChapterDisplay").example = function(callback, renderer){
+  // ...
+}
+```
+To registering onto the `content` hook of a Rendition:
+
+```javascript
+rendition.hooks.content.register(function(contents, view) {
+  // ...
+})
+```
+
+Rather than a callback, registered tasks on a hook can now return a promise to block until they are finished.
+
+Additional hooks are listed in the Readme.
