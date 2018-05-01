@@ -1,7 +1,8 @@
-The v0.3 version is a huge clean up of the cruft that has accumulated, brings more options for rendering Epubs, is much better tested and better documented.
+The v0.3 version is a clean up of the cruft that has accumulated, brings more options for rendering Epubs, is much better tested and better documented.
 
-Unfortunately there are large breaking changes to the api, but the end result should be much simpler to work with.
-The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `ePub`.
+Unfortunately there are large breaking changes to the API, but the end result should be much simpler to work with.
+
+The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `Book`.
 
 Hopefully the notes below will ease the transition, but please file bugs with your upgrade issues (labeled as `v0.3-transition` as they will help add to this document.
 
@@ -113,8 +114,6 @@ These sections can be accessed through `book.section()` by index, html or cfi.
 
 Documentation on the Section's methods is here.
 
-## Views & View Managers
-
 ## Events Changes
 
 All events are now defined in `src/utils/constants.js`.
@@ -206,16 +205,16 @@ A more fully feature example (with local storage) is at `examples/locations.html
 
 ## Hooks
 
-The API for hooks has changed to registering a function on a specific hookable method.
+The API for hooks has changed to registering function on a specific hookable event.
 
-The Readme example hook changed from:
+So the example hook changed from:
 
 ```javascript
 EPUBJS.Hooks.register("beforeChapterDisplay").example = function(callback, renderer){
   // ...
 }
 ```
-To registering onto the `content` hook of a Rendition:
+To registering onto the content hook:
 
 ```javascript
 rendition.hooks.content.register(function(contents, view) {
