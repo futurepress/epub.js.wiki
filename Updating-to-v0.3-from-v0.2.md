@@ -1,4 +1,4 @@
-The 0.3 version is much better tested, better and documented brings many more options for rendering Epubs.
+The 0.3 version is much better tested, better documented and brings many more options for rendering Epubs.
 
 Unfortunately there are large breaking changes to the api, but the end result should be much simpler to work with.
 The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `ePub`.
