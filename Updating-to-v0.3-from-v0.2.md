@@ -1,9 +1,11 @@
-The v0.3 version is a huge clean up of the cruft that has accumulated, brings more options for rendering Epubs, is much better tested and better documented.
+The 0.3 version is much better tested, better and documented brings many more options for rendering Epubs.
 
 Unfortunately there are large breaking changes to the api, but the end result should be much simpler to work with.
 The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `ePub`.
 
 Hopefully the notes below will ease the transition, but please file bugs with your upgrade issues (labeled as `v0.3-transition` as they will help add to this document.
+
+Full documentation for v0.3 is at [epubjs.org/documentation](http://epubjs.org/documentation/0.3/).
 
 ## Reader Repo
 The reader has moved to its own repo at: https://github.com/futurepress/epubjs-reader/
@@ -21,7 +23,7 @@ var book = ePub("url/to/book/package.opf");
 ```
 However you will want to assign the result of `book.renderTo` to a variable as this will be the way of interacting with the rendered book.
 
-The options for `ePub` / `new Book` are documented here.
+The options for `ePub` / `new Book` are documented [here](http://epubjs.org/documentation/0.3/#book).
 
 ```js
 var rendition = book.renderTo("area", {width: 600, height: 400});
@@ -37,7 +39,7 @@ var rendition = book.renderTo("viewer", {
 });
 ```
 
-The options for `renderTo` / `new Rendition` are documented here.
+The options for `renderTo` / `new Rendition` are documented [here](http://epubjs.org/documentation/0.3/#rendition).
 
 ### Module
 
@@ -111,7 +113,7 @@ Chapters are now called Sections throughout the library, as they don't need to r
 
 These sections can be accessed through `book.section()` by index, html or cfi.
 
-Documentation on the Section's methods is here.
+Documentation on the Section's methods is [here](http://epubjs.org/documentation/0.3/#section).
 
 ## Events Changes
 
@@ -176,6 +178,8 @@ let location = rendition.currentLocation();
 let cfi = rendition.start.cfi;
 ```
 
+More information on the location event is [here](http://epubjs.org/documentation/0.3/#renditionlocation);
+
 `"renderer:keydown"` -> `"keydown"`
 
 All the passed mouse / touch / keyboard are now accessed through the rendition.
@@ -220,6 +224,7 @@ rendition.hooks.content.register(function(contents, view) {
   // ...
 })
 ```
+
 Rather than a callback, registered tasks on a hook can now return a promise to block until they are finished.
 
 Additional hooks are listed in the Readme.
