@@ -3,7 +3,7 @@ The 0.3 version is much better tested, better and documented brings many more op
 Unfortunately there are large breaking changes to the api, but the end result should be much simpler to work with.
 The Epub parsing and Rendering have been split, so many of the rendering methods & events are now available on the `Rendition` object instead of on `ePub`.
 
-Hopefully the notes below will ease the transition, but please file bugs with your upgrade issues (labeled as `v0.3-transition` as they will help add to this document.
+Hopefully the notes below will ease the transition, but please file bugs with your upgrade issues (labeled as [v0.3-transition](https://github.com/futurepress/epub.js/labels/v0.3-transition) as they will help add to this document.
 
 Full documentation for v0.3 is at [epubjs.org/documentation](http://epubjs.org/documentation/0.3/).
 
