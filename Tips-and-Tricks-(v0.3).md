@@ -1,6 +1,6 @@
 Here are some useful snippets for v0.3.
 
-### Searching an entire book
+### Searching the entire book
 By [@geek1011](https://github.com/geek1011).
 ````javascript
 let doSearch = q => {
@@ -54,11 +54,11 @@ book.ready.then(() => {
 });
 ````
 
-### Turn pages with arrow keys
+### Turning pages with arrow keys
 By [@geek1011](https://github.com/geek1011).
 ````javascript
 rendition.on("keyup", event => {
-    var kc = event.keyCode || event.which;
+    let kc = event.keyCode || event.which;
     if (kc == 37) rendition.prev();
     if (kc == 39) rendition.next();
 });
