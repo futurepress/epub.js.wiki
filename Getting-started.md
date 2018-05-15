@@ -1,2 +1,1 @@
-For now, check out the Readme file or [Tips and Tricks](https://github.com/futurepress/epub.js/wiki/Tips-and-Tricks). 
-This section is coming soon!
+For now, check out the [README](https://github.com/futurepress/epub.js/blob/master/README.md), read the [examples](https://github.com/futurepress/epub.js/tree/master/examples), or have a look at the [[Tips and Tricks (v0.3)]] page.
