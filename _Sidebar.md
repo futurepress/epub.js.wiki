@@ -1,3 +1,5 @@
+[[Home]]
+
 **Getting Started**
 - [[Getting Started]]
 - [[Tips and Tricks (v0.3)]]
