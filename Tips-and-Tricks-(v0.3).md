@@ -14,7 +14,7 @@ function doSearch(q) {
 By [@geek1011](https://github.com/geek1011).
 ````javascript
 function doChapterSearch(q) {
-    let item = book.spine.get(rendition.location.start.cfi)
+    let item = book.spine.get(rendition.location.start.cfi);
     return item.load(book.load.bind(book)).then(item.find.bind(item, q)).finally(item.unload.bind(item));
 };
 ````
