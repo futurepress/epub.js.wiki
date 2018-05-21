@@ -3,14 +3,19 @@ Here are some useful snippets for v0.3.
 ### Searching the entire book
 By [@geek1011](https://github.com/geek1011).
 ````javascript
-let doSearch = q => {
-    return Promise.all(book.spine.spineItems.map(item => {
-        return item.load(book.load.bind(book)).then(doc => {
-            let results = item.find(q);
-            item.unload();
-            return Promise.resolve(results);
-        });
-    })).then(results => Promise.resolve([].concat.apply([], results)));
+function doSearch(q) {
+    return Promise.all(
+        book.spine.spineItems.map(item => item.load(book.load.bind(book)).then(item.find.bind(item, q)).finally(item.unload.bind(item)))
+    ).then(results => Promise.resolve([].concat.apply([], results)));
+};
+````
+
+### Searching the current chapter
+By [@geek1011](https://github.com/geek1011).
+````javascript
+function doChapterSearch(q) {
+    let item = book.spine.get(rendition.location.start.cfi)
+    return item.load(book.load.bind(book)).then(item.find.bind(item, q)).finally(item.unload.bind(item));
 };
 ````
 
