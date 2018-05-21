@@ -23,7 +23,7 @@ function doChapterSearch(q) {
 By [@geek1011](https://github.com/geek1011). Note that this does not work on Chrome (it would need to use the new Pointer events for that).
 ````javascript
 rendition.on("displayed", event => {
-    let start = null
+    let start = null;
     let end = null;
     const el = event.document.documentElement;
 
