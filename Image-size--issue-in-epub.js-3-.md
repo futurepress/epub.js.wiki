@@ -1,0 +1,1 @@
+In version 2  of epub.js I solve images size issue by using smartimages hook. now how can I solve this size problem in current version of epub.js.
