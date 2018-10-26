@@ -44,6 +44,36 @@ rendition.on("displayed", event => {
 });
 ````
 
+### Swipe to turn pages with touchevents
+````javascript
+//Add Event Listeners to the Content
+    this.rendition.hooks.content.register((contents: Contents) => {
+      const el = contents.document.documentElement;
+
+      if (el) {
+
+        //Enable swipe gesture to flip a page
+        let start: Touch;
+        let end: Touch;
+
+        el.addEventListener('touchstart', (event: TouchEvent) => {
+          start = event.changedTouches[0];
+        });
+
+        el.addEventListener('touchend', (event: TouchEvent) => {
+          end = event.changedTouches[0];
+          const elBook = document.querySelector('app-book'); //Parent div, which contains the #area div
+          if( elBook ) {
+            const bound = elBook.getBoundingClientRect();
+            const hr = (end.screenX - start.screenX) / bound.width;
+            const vr = Math.abs((end.screenY - start.screenY) / bound.height);
+            if (hr > 0.25 && vr < 0.1) return rendition.prev();
+            if (hr < -0.25 && vr < 0.1) return rendition.next();
+          }
+        });
+    });
+````
+
 ### Generating and saving locations
 By [@geek1011](https://github.com/geek1011). You can change chars to change the break point.
 ````javascript
