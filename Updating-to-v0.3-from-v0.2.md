@@ -142,10 +142,10 @@ rendition.on("rendered", function(section) {
 });
 ```
 
-`"renderer:resized"` -> `"resize"`
+`"renderer:resized"` -> `"resized"`
 
 ```js
-rendition.on("resize", function(width, height) {
+rendition.on("resized", function(width, height) {
 	console.log("Resized to:", width, height)
 });
 ```
